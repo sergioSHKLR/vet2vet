@@ -249,6 +249,40 @@
       margin: 0 0 8px;
     }
     .note p { margin: 0; }
+    .keepsake-sub {
+      margin-top: 14px;
+      background: #FBF9F4;
+      border: 1px dashed rgba(15, 29, 50, 0.24);
+      border-left: 3px solid var(--gold);
+      border-radius: 3px;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .keepsake-sub h3 {
+      font-family: "Cinzel", "Times New Roman", serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      margin: 2px 0 4px;
+      color: var(--navy);
+    }
+    .keepsake-sub p { margin: 0; font-size: 0.96rem; color: #475569; max-width: 44rem; }
+    .pill-soon {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7D602B;
+      background: rgba(201, 165, 92, 0.18);
+      border: 1px solid rgba(201, 165, 92, 0.45);
+      border-radius: 999px;
+      padding: 4px 12px;
+      white-space: nowrap;
+    }
     .note a { color: var(--gold); }
 
     footer {
@@ -286,7 +320,7 @@
   </header>
 
   <main>
-    <p class="section-label">Featured keepsake</p>
+    <p class="section-label">Keepsakes</p>
     <article class="feature">
       <div>
         <p class="kicker">Memorial Shadowbox</p>
@@ -302,6 +336,15 @@
           <a class="btn btn-ghost" href="https://github.com/sergioSHKLR/memorial">GitHub repository</a>
         </div>
       </div>
+    </article>
+
+    <article class="keepsake-sub" aria-label="Upcoming keepsake: T-Shirt Transfer Generator">
+      <div>
+        <p class="kicker" style="margin-bottom:2px;">Keepsakes · Apparel Transfer</p>
+        <h3>T-Shirt Transfer Generator</h3>
+        <p>Printable iron-on / sublimation transfer layouts for veteran and memorial shirts, using verified branch heraldry and insignia.</p>
+      </div>
+      <span class="pill-soon">Coming Soon</span>
     </article>
 
     <div class="tools-head" id="tools">
