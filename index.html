@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vet 2 Vet · vet2vet.shklr.org</title>
+  <meta name="description" content="Independent, non-commercial military heraldry and memorial tools built by a veteran, for veterans and their families.">
+  <meta name="theme-color" content="#0F1D32">
+  <link rel="icon" href="assets/folded-flag.png">
+  <style>
+    @font-face {
+      font-family: "Cinzel";
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url("fonts/Cinzel-600-latin.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "EB Garamond";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("fonts/EBGaramond-400.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "EB Garamond";
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url("fonts/EBGaramond-400-italic.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Inter";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("fonts/Inter-latin.woff2") format("woff2");
+    }
+
+    :root {
+      --navy: #0F1D32;
+      --navy-2: #162844;
+      --gold: #C9A55C;
+      --gold-deep: #A6853E;
+      --ivory: #F7F5F0;
+      --ivory-2: #EFEBE3;
+      --ink: #1C2430;
+      --muted: #4E5968;
+      --line: rgba(201, 165, 92, 0.45);
+      --card: #FFFdf9;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: "EB Garamond", "Palatino Linotype", Palatino, Georgia, serif;
+      font-size: 1.125rem;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    .skip {
+      position: absolute;
+      left: -999px;
+      top: 0;
+    }
+    .skip:focus { left: 12px; top: 12px; background: var(--ivory); padding: 8px 12px; z-index: 5; }
+
+    header.hero {
+      background: var(--navy);
+      color: var(--ivory);
+      text-align: center;
+      padding: 42px 22px 48px;
+      border-bottom: 3px solid var(--gold);
+    }
+    .flag {
+      width: min(280px, 62vw);
+      margin: 0 auto 18px;
+    }
+    .eyebrow {
+      font-family: "Inter", "Segoe UI", sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0 0 8px;
+    }
+    h1 {
+      font-family: "Cinzel", "Times New Roman", serif;
+      font-weight: 600;
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      letter-spacing: 0.08em;
+      margin: 0;
+      line-height: 1.1;
+      color: #F7F5F0;
+    }
+    .domain {
+      margin: 10px 0 0;
+      font-family: "Inter", "Segoe UI", sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+    .lede {
+      max-width: 38rem;
+      margin: 16px auto 0;
+      font-size: 1.28rem;
+      line-height: 1.45;
+      color: #E7E1D4;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 36px 0 28px;
+    }
+
+    .section-label {
+      font-family: "Inter", "Segoe UI", sans-serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin: 0 0 12px;
+    }
+
+    .feature {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--gold);
+      padding: 28px 30px 26px;
+      display: grid;
+      grid-template-columns: 1fr;
+      box-shadow: 0 10px 28px rgba(15, 29, 50, 0.06);
+    }
+    .feature h2, .card h2 {
+      font-family: "Cinzel", "Times New Roman", serif;
+      font-weight: 600;
+      margin: 0 0 8px;
+      letter-spacing: 0.03em;
+      color: var(--navy);
+    }
+    .feature h2 { font-size: clamp(1.55rem, 3vw, 2rem); }
+    .feature p, .card p { margin: 0; color: var(--muted); }
+    .kicker {
+      font-family: "Inter", "Segoe UI", sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin: 0 0 6px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 8px 16px;
+      border-radius: 2px;
+      text-decoration: none;
+      font-family: "Inter", "Segoe UI", sans-serif;
+      font-size: 0.86rem;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--navy);
+    }
+    .btn-primary {
+      background: var(--navy);
+      color: var(--ivory);
+    }
+    .btn-primary:hover, .btn-primary:focus-visible { background: var(--navy-2); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+    .btn-ghost:hover, .btn-ghost:focus-visible { background: #f3ead6; }
+    .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    .formats {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .formats li {
+      font-family: "Inter", "Segoe UI", sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+      border: 1px solid var(--line);
+      padding: 4px 9px;
+      background: var(--ivory);
+    }
+
+    .tools-head { margin: 38px 0 14px; }
+    .tools-head h2 {
+      font-family: "Cinzel", "Times New Roman", serif;
+      font-weight: 600;
+      font-size: 1.45rem;
+      color: var(--navy);
+      margin: 0;
+      letter-spacing: 0.04em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(15, 29, 50, 0.10);
+      border-top: 3px solid var(--gold);
+      padding: 20px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+    .card h2 { font-size: 1.18rem; }
+    .card p { flex: 1; font-size: 1.05rem; }
+    .card .actions { margin-top: 16px; }
+    .card .btn { min-height: 38px; padding: 7px 12px; font-size: 0.8rem; }
+
+    .note {
+      margin-top: 36px;
+      background: var(--navy);
+      color: #E7E1D4;
+      padding: 24px 26px;
+      border-left: 4px solid var(--gold);
+    }
+    .note h2 {
+      font-family: "Cinzel", "Times New Roman", serif;
+      font-weight: 600;
+      font-size: 1.15rem;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      margin: 0 0 8px;
+    }
+    .note p { margin: 0; }
+    .note a { color: var(--gold); }
+
+    footer {
+      background: var(--navy);
+      color: #D9D3C6;
+      text-align: center;
+      padding: 22px 18px 26px;
+      border-top: 1px solid rgba(201, 165, 92, 0.35);
+      font-size: 1rem;
+    }
+    footer p { margin: 0 auto; max-width: 46rem; }
+
+    @media (max-width: 860px) {
+      .feature { grid-template-columns: 1fr; padding: 22px 18px; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 620px) {
+      header.hero { padding: 32px 18px 36px; }
+      main { width: min(1120px, calc(100% - 28px)); padding-top: 24px; }
+      .grid { grid-template-columns: 1fr; }
+      .lede { font-size: 1.15rem; }
+      .actions { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#tools">Skip to tools</a>
+  <header class="hero">
+    <img class="flag" src="assets/folded-flag.png" width="280" height="137" alt="Bowed folded American flag">
+    <p class="eyebrow">Veteran to veteran</p>
+    <h1>Vet 2 Vet</h1>
+    <p class="domain">vet2vet.shklr.org</p>
+    <p class="lede">Independent, non-commercial military heraldry &amp; memorial tools built by a veteran, for veterans and their families.</p>
+  </header>
+
+  <main>
+    <p class="section-label">Featured keepsake</p>
+    <article class="feature">
+      <div>
+        <p class="kicker">Memorial Shadowbox</p>
+        <h2>An interactive memorial keepsake</h2>
+        <p>Build a commemorative PDF from a DD-214: Page 1 is the commemorative plate, and Page 2 onward explains each element in plain language. Formats include 11×14&Prime; and 11×17&Prime;.</p>
+        <ul class="formats">
+          <li>Page 1 commemorative plate</li>
+          <li>Page 2+ explanations</li>
+          <li>11×14&Prime; &amp; 11×17&Prime;</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://sergioshklr.github.io/memorial/">Open the builder</a>
+          <a class="btn btn-ghost" href="https://github.com/sergioSHKLR/memorial">GitHub repository</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="tools-head" id="tools">
+      <p class="section-label">The collection</p>
+      <h2>Heraldry, awards, and service tools</h2>
+    </div>
+
+    <section class="grid" aria-label="Vet 2 Vet tools">
+      <article class="card">
+        <p class="kicker">Nametag</p>
+        <h2>Name Tag Maker</h2>
+        <p>A free name-tag maker for veterans and first responders, with branch and rank choices and a printable PNG.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://sergioshklr.github.io/nametag/">Open tool</a>
+          <a class="btn btn-ghost" href="https://github.com/sergioSHKLR/nametag">GitHub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <p class="kicker">Streamer</p>
+        <h2>Campaign Streamers</h2>
+        <p>Post-WWII U.S. campaign and unit-citation streamers as editable SVG, with official ribbon patterns and lettering colors.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://sergioshklr.github.io/streamer/">Open tool</a>
+          <a class="btn btn-ghost" href="https://github.com/sergioSHKLR/streamer">GitHub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <p class="kicker">Awards</p>
+        <h2>Awards &amp; Precedence</h2>
+        <p>A U.S. Armed Forces awards and precedence chart, from the Medal of Honor through marksmanship ribbons.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://sergioshklr.github.io/awards/">Open tool</a>
+          <a class="btn btn-ghost" href="https://github.com/sergioSHKLR/awards">GitHub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <p class="kicker">Silhouette</p>
+        <h2>Silhouette Studio</h2>
+        <p>Era- and branch-accurate memorial header silhouettes for the Memorial Shadowbox plate.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://sergioshklr.github.io/silhouette/">Open tool</a>
+          <a class="btn btn-ghost" href="https://github.com/sergioSHKLR/silhouette">GitHub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <p class="kicker">Insignia Library</p>
+        <h2>Insignia Library</h2>
+        <p>A shared flat-fill library of U.S. military heraldic elements used by Memorial Shadowbox and its sibling projects.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://sergioshklr.github.io/insignia-library/">Open library</a>
+          <a class="btn btn-ghost" href="https://github.com/sergioSHKLR/insignia-library">GitHub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <p class="kicker">Shadowbox</p>
+        <h2>A Navy Career</h2>
+        <p>A reading copy of ETC Sergio Schickler’s Navy career, 1997–2018, with portrait, ribbon rack, and service history.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://shadowbox.shklr.org/">Open shadowbox</a>
+          <a class="btn btn-ghost" href="https://github.com/sergioSHKLR/shadowbox">GitHub</a>
+        </div>
+      </article>
+    </section>
+
+    <aside class="note" aria-labelledby="license-heading">
+      <h2 id="license-heading">Program &amp; License</h2>
+      <p>Source-available and non-commercial: <a href="LICENSE">PolyForm Noncommercial 1.0.0</a> for code and <a href="LICENSE-ASSETS">CC BY-NC-SA 4.0</a> for original art and templates. Attribution is required. These tools are provided at cost or by sponsorship only, are not for sale, and come with no warranties or guarantees. See the <a href="NOTICE">NOTICE</a>.</p>
+    </aside>
+  </main>
+
+  <footer>
+    <p>Commemorative tools &amp; keepsakes, not official or government documents. Independent veteran project (no umbrella entity) · vet2vet.shklr.org</p>
+  </footer>
+</body>
+</html>
