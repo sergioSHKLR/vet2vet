@@ -295,6 +295,66 @@
     }
     footer p { margin: 0 auto; max-width: 46rem; }
 
+    .disclaimers { margin-top: 40px; scroll-margin-top: 18px; }
+    .disclaimers .tools-head { margin-top: 0; }
+    .disclaimers-panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--gold);
+      padding: 26px 30px 28px;
+      box-shadow: 0 10px 28px rgba(15, 29, 50, 0.06);
+    }
+    .disclaimers-intro {
+      margin: 0;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(201, 165, 92, 0.35);
+      color: var(--muted);
+    }
+    .disclaimer-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 0;
+    }
+    .disclaimer-list li {
+      padding: 18px 0 18px;
+      border-bottom: 1px solid rgba(201, 165, 92, 0.35);
+    }
+    .disclaimer-list li:nth-child(odd) {
+      padding-right: 40px;
+      border-right: 1px solid rgba(201, 165, 92, 0.25);
+    }
+    .disclaimer-list li:nth-child(even) { padding-left: 40px; }
+    .disclaimer-list h3 {
+      font-family: "Cinzel", "Times New Roman", serif;
+      font-weight: 600;
+      font-size: 1.02rem;
+      letter-spacing: 0.03em;
+      color: var(--navy);
+      margin: 0 0 6px;
+    }
+    .disclaimer-list p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+    .disclaimer-list p + p { margin-top: 8px; }
+    .disclaimer-list a { color: var(--navy); text-decoration-color: var(--gold); text-underline-offset: 3px; }
+    .disclaimers-foot {
+      margin: 16px 0 0;
+      font-style: italic;
+      color: var(--muted);
+    }
+    footer a { color: var(--gold); text-underline-offset: 3px; }
+    footer a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    @media (max-width: 860px) {
+      .disclaimer-list { grid-template-columns: 1fr; }
+      .disclaimer-list li:nth-child(odd) { padding-right: 0; border-right: 0; }
+      .disclaimer-list li:nth-child(even) { padding-left: 0; }
+    }
+    @media (max-width: 620px) {
+      .disclaimers-panel { padding: 22px 18px 22px; }
+    }
+
     @media (max-width: 860px) {
       .feature { grid-template-columns: 1fr; padding: 22px 18px; }
       .grid { grid-template-columns: repeat(2, 1fr); }
@@ -418,10 +478,48 @@
       <h2 id="license-heading">Program &amp; License</h2>
       <p>Source-available and non-commercial: <a href="LICENSE">PolyForm Noncommercial 1.0.0</a> for code and <a href="LICENSE-ASSETS">CC BY-NC-SA 4.0</a> for original art and templates. Attribution is required. These tools are provided at cost or by sponsorship only, are not for sale, and come with no warranties or guarantees. See the <a href="NOTICE">NOTICE</a>.</p>
     </aside>
+
+    <section class="disclaimers" id="disclaimers" aria-labelledby="disclaimers-heading">
+      <div class="tools-head">
+        <p class="section-label">Before you use these tools</p>
+        <h2 id="disclaimers-heading">Disclaimers</h2>
+      </div>
+      <div class="disclaimers-panel">
+        <p class="disclaimers-intro">Please read these notes before using Vet 2 Vet or sharing a keepsake made with its tools.</p>
+        <ol class="disclaimer-list">
+          <li>
+            <h3>Not an official document</h3>
+            <p>Keepsakes created with Vet 2 Vet tools are commemorative tributes only. They are not official, military, or government documents, and they are not a substitute for a DD-214 or any official service record.</p>
+          </li>
+          <li>
+            <h3>Accuracy &amp; volunteer compilation</h3>
+            <p>Keepsakes are compiled by volunteers or families from the source documents they provide. Vet 2 Vet does not verify, certify, or accept responsibility for the accuracy, completeness, or legitimacy of any source record or finished keepsake. The person preparing a keepsake is responsible for checking its service data against the official records.</p>
+          </li>
+          <li>
+            <h3>No government or military affiliation</h3>
+            <p>Vet 2 Vet is an independent, veteran-led project. It is not affiliated with, endorsed by, or sponsored by the U.S. Department of Defense, any branch of the U.S. Armed Forces, the Department of Veterans Affairs, or any government agency.</p>
+          </li>
+          <li>
+            <h3>Privacy &amp; local processing</h3>
+            <p>The builder tools run locally in your browser. Vet 2 Vet does not upload, transmit, collect, or store DD-214s, photos, or personal information.</p>
+          </li>
+          <li>
+            <h3>Non-commercial use &amp; licensing</h3>
+            <p>Keepsake creation is free for veterans and survivors. The tools and keepsakes are not for sale or commercial use; printing and sponsorship are permitted only at cost.</p>
+            <p>Code is licensed under <a href="LICENSE">PolyForm Noncommercial 1.0.0</a>. Original artwork, templates, and documentation are licensed under <a href="LICENSE-ASSETS">CC BY-NC-SA 4.0</a>. Attribution is required. See the <a href="NOTICE">NOTICE</a> for attribution and at-cost sponsorship terms.</p>
+          </li>
+          <li>
+            <h3>No warranties</h3>
+            <p>The tools, templates, and keepsakes are provided &ldquo;as is,&rdquo; without warranties or guarantees of any kind.</p>
+          </li>
+        </ol>
+        <p class="disclaimers-foot">Commemorative keepsake, not an official or government document.</p>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <p>Commemorative tools &amp; keepsakes, not official or government documents. Independent veteran project (no umbrella entity) · vet2vet.shklr.org</p>
+    <p>Commemorative tools &amp; keepsakes, not official or government documents. Independent veteran project (no umbrella entity) · <a href="#disclaimers">Disclaimers</a> · vet2vet.shklr.org</p>
   </footer>
 </body>
 </html>
