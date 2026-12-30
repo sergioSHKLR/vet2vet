@@ -368,6 +368,20 @@
       .btn { width: 100%; }
     }
       .disclaimer-list li.disclaimer-full { grid-column: 1 / -1; border-right: none; }
+    .keepsake-removal h3 {
+      font-family: "Cinzel", "Times New Roman", serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--navy);
+      margin: 18px 0 6px;
+    }
+    .keepsake-removal p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+    .keepsake-removal p + p { margin-top: 8px; }
+    .keepsake-removal .keepsake-removal-draft { margin-top: 10px; font-style: italic; font-size: 0.98rem; }
+    @media (max-width: 620px) {
+      .keepsake-removal .btn { padding: 10px 12px; text-align: center; }
+    }
   </style>
 </head>
 <body>
@@ -518,6 +532,16 @@
             <p>Portions of the software code, templates, and graphic assets in Vet 2 Vet were created or refined with the assistance of AI tools under human direction and review. While military heraldry, insignia, and service details are checked against official references, errors or imperfections may still occur; preparers and families should review every finished keepsake before printing or sharing.</p>
           </li>
         </ol>
+        <!-- DRAFT: Replace the disabled placeholder button with a link using class "btn btn-primary" and rel="noopener noreferrer" to the Google Form respondent URL (/viewform). Remove the placeholder elements and this comment. -->
+        <section class="keepsake-removal" id="remove-keepsake" aria-labelledby="remove-keepsake-heading">
+          <h3 id="remove-keepsake-heading">Remove a hosted keepsake</h3>
+          <p>If you would like a memorial keepsake taken offline, you can ask us to remove it. You only need the four-character code at the end of the QR code’s web address. Sergio reviews each request personally and may write back to confirm it with you.</p>
+          <p>If the keepsake is removed, the hosted PDF will be taken down and its code will show a notice that the keepsake was removed. Copies that people have already downloaded or printed cannot be recalled.</p>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" disabled aria-describedby="remove-keepsake-placeholder" data-google-form-placeholder="REPLACE_WITH_GOOGLE_FORM_RESPONDENT_URL">Request removal</button>
+          </div>
+          <p class="keepsake-removal-draft" id="remove-keepsake-placeholder">Draft preview: this button will open the removal request form. The form link has not been added yet.</p>
+        </section>
       </div>
     </section>
   </main>
