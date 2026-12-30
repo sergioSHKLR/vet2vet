@@ -35,3 +35,7 @@ Until then, the hub is served at https://sergioshklr.github.io/vet2vet/.
 Provided at cost or by sponsorship only, not for sale, with no warranties or guarantees.
 
 *Commemorative tools & keepsakes, not official or government documents.*
+
+## Publishing keepsakes
+
+See [the keepsake publisher guide](publisher/README.md).

@@ -382,6 +382,29 @@
     @media (max-width: 620px) {
       .keepsake-removal .btn { padding: 10px 12px; text-align: center; }
     }
+    .find-keepsake {
+      margin: 0 0 36px;
+      padding: 24px 28px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--gold);
+    }
+    .find-keepsake h2 { font-family: "Cinzel", serif; color: var(--navy); margin: 0 0 8px; font-size: 1.55rem; }
+    .find-keepsake p { margin: 0 0 16px; color: var(--muted); }
+    .find-keepsake form { display: flex; gap: 12px; align-items: stretch; max-width: 620px; }
+    .find-keepsake input {
+      flex: 1; min-width: 0; width: 100%; min-height: 48px;
+      border: 1px solid var(--navy); border-radius: 2px; padding: 10px 12px;
+      font: inherit; color: var(--ink); background: #fff;
+    }
+    .find-keepsake input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .find-keepsake button { cursor: pointer; min-width: 100px; }
+    .find-keepsake .find-label { display: block; margin-bottom: 6px; font-family: "Inter", sans-serif; font-size: .9rem; }
+    .find-keepsake #find-keepsake-message { margin: 10px 0 0; }
+    @media (max-width: 620px) {
+      .find-keepsake { padding: 20px 18px; }
+      .find-keepsake form { flex-direction: column; }
+    }
   </style>
 </head>
 <body>
@@ -395,6 +418,17 @@
   </header>
 
   <main>
+    <section class="find-keepsake" id="find-keepsake" aria-labelledby="find-keepsake-heading">
+      <h2 id="find-keepsake-heading">Find a keepsake</h2>
+      <p>Enter the four-character code from your keepsake, or paste its web address.</p>
+      <form id="find-keepsake-form" method="get" action="./" novalidate>
+        <label class="find-label" for="find-keepsake-code" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Keepsake code or web address</label>
+        <input id="find-keepsake-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Four-character code" aria-describedby="find-keepsake-message">
+        <button class="btn btn-primary" type="submit">Open</button>
+      </form>
+      <p id="find-keepsake-message" role="status" aria-live="polite"></p>
+    </section>
+
     <p class="section-label">Keepsakes</p>
     <article class="feature">
       <div>
@@ -516,7 +550,7 @@
           </li>
           <li>
             <h3>Privacy &amp; local processing</h3>
-            <p>The builder tools run locally in your browser. Vet 2 Vet does not upload, transmit, collect, or store DD-214s, photos, or personal information.</p>
+            <p>The builder tools run locally in your browser. Vet 2 Vet does not upload, transmit, collect, or store DD-214s, photos, or personal information. If you send a removal request, we use your name and email only to handle that request.</p>
           </li>
           <li>
             <h3>Non-commercial use &amp; licensing</h3>
@@ -535,7 +569,7 @@
         <!-- DRAFT: Replace the disabled placeholder button with a link using class "btn btn-primary" and rel="noopener noreferrer" to the Google Form respondent URL (/viewform). Remove the placeholder elements and this comment. -->
         <section class="keepsake-removal" id="remove-keepsake" aria-labelledby="remove-keepsake-heading">
           <h3 id="remove-keepsake-heading">Remove a hosted keepsake</h3>
-          <p>If you would like a memorial keepsake taken offline, you can ask us to remove it. You only need the four-character code at the end of the QR code’s web address. Sergio reviews each request personally and may write back to confirm it with you.</p>
+          <p>If you would like a memorial keepsake taken offline, you can ask us to remove it. You only need the code: the four characters printed under the QR code on the first page, or, if none is printed, the last four characters of the address when it's scanned. Sergio reviews each request personally and may write back to confirm it with you.</p>
           <p>If the keepsake is removed, the hosted PDF will be taken down and its code will show a notice that the keepsake was removed. Copies that people have already downloaded or printed cannot be recalled.</p>
           <div class="actions">
             <button type="button" class="btn btn-primary" disabled aria-describedby="remove-keepsake-placeholder" data-google-form-placeholder="REPLACE_WITH_GOOGLE_FORM_RESPONDENT_URL">Request removal</button>
@@ -549,5 +583,45 @@
   <footer>
     <p>Commemorative tools &amp; keepsakes, not official or government documents. Independent veteran project (no umbrella entity) · <a href="#disclaimers">Disclaimers</a> · vet2vet.shklr.org</p>
   </footer>
+  <script>
+    (function () {
+      var keepsakeBase = "https://vet2vet.shklr.org/";
+      var form = document.getElementById("find-keepsake-form");
+      var input = document.getElementById("find-keepsake-code");
+      var message = document.getElementById("find-keepsake-message");
+      input.addEventListener("input", function () {
+        message.textContent = "";
+        input.removeAttribute("aria-invalid");
+      });
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var value = input.value.trim();
+        var code = value;
+        if (!/^[A-Za-z0-9]{4}$/.test(value)) {
+          code = "";
+          try {
+            var address = new URL(/^https?:\/\//i.test(value) ? value : "https://" + value);
+            var base = new URL(keepsakeBase);
+            var match = address.pathname.match(/^\/([A-Za-z0-9]{4})\/?$/);
+            if ((address.protocol === "https:" || address.protocol === "http:") &&
+                address.hostname.toLowerCase() === base.hostname.toLowerCase() &&
+                !address.username && !address.password && !address.port &&
+                !address.search && !address.hash && match) {
+              code = match[1];
+            }
+          } catch (error) {
+            code = "";
+          }
+        }
+        if (!code) {
+          message.textContent = "We couldn't find that code. Please enter the four characters printed under the QR code, or paste the keepsake's web address.";
+          input.setAttribute("aria-invalid", "true");
+          input.focus();
+          return;
+        }
+        window.location.assign(keepsakeBase + code.toUpperCase());
+      });
+    })();
+  </script>
 </body>
 </html>

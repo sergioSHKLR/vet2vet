@@ -1,0 +1,10 @@
+{
+  "short_url": "https://vet2vet.shklr.org",
+  "short_remote": "https://github.com/sergioSHKLR/vet2vet.git",
+  "pdf_url": "https://vet2vet.shklr.org/",
+  "pdf_repo": ".",
+  "pdf_remote": "https://github.com/sergioSHKLR/vet2vet.git",
+  "pdf_folder": "keepsakes",
+  "preserve_root_page": true,
+  "lookup_url": "https://vet2vet.shklr.org/#find-keepsake"
+}
